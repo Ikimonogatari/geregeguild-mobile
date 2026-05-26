@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  react-native-css-interop@0.2.4: b23193b7ff9b955e46407f0ab65f6493cbe2c077d1dcc097fe90c09bad959e36
+
 importers:
 
   .:
@@ -10352,7 +10355,7 @@ snapshots:
     dependencies:
       comment-json: 4.6.2
       debug: 4.4.3
-      react-native-css-interop: 0.2.4(b8f206d02a6fe535dbe365a7d3324b5f)
+      react-native-css-interop: 0.2.4(patch_hash=b23193b7ff9b955e46407f0ab65f6493cbe2c077d1dcc097fe90c09bad959e36)(b8f206d02a6fe535dbe365a7d3324b5f)
       tailwindcss: 3.4.17
     transitivePeerDependencies:
       - react
@@ -10724,7 +10727,7 @@ snapshots:
 
   react-is@19.2.6: {}
 
-  react-native-css-interop@0.2.4(b8f206d02a6fe535dbe365a7d3324b5f):
+  react-native-css-interop@0.2.4(patch_hash=b23193b7ff9b955e46407f0ab65f6493cbe2c077d1dcc097fe90c09bad959e36)(b8f206d02a6fe535dbe365a7d3324b5f):
     dependencies:
       '@babel/helper-module-imports': 7.28.6
       '@babel/traverse': 7.29.0

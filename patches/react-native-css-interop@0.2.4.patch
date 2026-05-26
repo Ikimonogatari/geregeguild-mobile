@@ -1,0 +1,18 @@
+--- a/dist/metro/index.js
++++ b/dist/metro/index.js
+@@ -176,7 +176,15 @@
+                 ? css
+                 : getNativeJS((0, css_to_rn_1.cssToReactNativeRuntime)(css, options), debug)));
+             debug(`virtualStyles.emit ${platform}`);
++            // PATCH: newer Metro's DependencyGraph._onHasteChange expects
++            // `{ changes: { addedFiles, modifiedFiles, removedFiles }, rootDir }`.
+             haste.emit("change", {
++                rootDir: process.cwd(),
++                changes: {
++                    addedFiles: new Map(),
++                    modifiedFiles: new Map([[filePath, [filePath, Date.now()]]]),
++                    removedFiles: new Map(),
++                },
+                 eventsQueue: [
+                     {
+                         filePath,
