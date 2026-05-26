@@ -8,6 +8,7 @@ import { SeasonBanner } from '../../src/features/leaderboard/SeasonBanner';
 import { leaderboardApi } from '../../src/api/leaderboard';
 import { EmptyState } from '../../src/components/EmptyState';
 import { ErrorBanner } from '../../src/components/ErrorBanner';
+import { t } from '../../src/i18n';
 
 type Scope = 'global' | 'friends' | 'guild' | 'province';
 type BoardWindow = 'season' | 'alltime';
@@ -28,7 +29,7 @@ export default function Leaderboard() {
         scope={scope} window={win}
         onChange={(s, w) => { setScope(s); setWin(w as BoardWindow); }}
       />
-      <ErrorBanner message="Could not load the board." onRetry={() => refetch()} />
+      <ErrorBanner message={t('board.couldNotLoad')} onRetry={() => refetch()} />
     </View>
   );
 
@@ -42,7 +43,7 @@ export default function Leaderboard() {
       {isLoading ? (
         <View className="flex-1" />
       ) : rows.length === 0 ? (
-        <EmptyState title="No riders here yet — be the first." />
+        <EmptyState title={t('board.empty')} />
       ) : (
         <View style={{ flex: 1 }}>
           <FlashList

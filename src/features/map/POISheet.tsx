@@ -1,6 +1,7 @@
 import { Modal, View, Text, Image, Pressable } from 'react-native';
 import { POI } from '../../api/types';
 import { CheckInButton } from '../check-in/CheckInButton';
+import { t } from '../../i18n';
 
 export function POISheet({
   poi, onClose, unlocked,
@@ -16,7 +17,7 @@ export function POISheet({
           {poi.type}{poi.region ? ` · ${poi.region}` : ''}
         </Text>
         <Text className="text-cream font-sans text-base">
-          {unlocked ? poi.lore : (poi.description || 'Unlock to read the lore.')}
+          {unlocked ? poi.lore : (poi.description || t('poi.unlockHint'))}
         </Text>
         <CheckInButton poi={poi} unlocked={unlocked} />
       </View>

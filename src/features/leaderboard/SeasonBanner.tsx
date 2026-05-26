@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { View, Text } from 'react-native';
 import { seasonApi } from '../../api/season';
+import { t } from '../../i18n';
 
 function formatRemaining(endsAt: Date): string {
   const ms = endsAt.getTime() - Date.now();
@@ -21,8 +22,8 @@ export function SeasonBanner() {
   if (!s) return null;
   return (
     <View className="mx-4 mt-2 mb-1 px-4 py-2 rounded-2xl bg-charcoal border border-gold/30 flex-row justify-between items-center">
-      <Text className="text-cream font-heading text-sm">Season {s.id}</Text>
-      <Text className="text-gold font-sans text-xs">ends in {formatRemaining(new Date(s.endsAt))}</Text>
+      <Text className="text-cream font-heading text-sm">{t('board.season', { n: s.id })}</Text>
+      <Text className="text-gold font-sans text-xs">{t('board.endsIn', { t: formatRemaining(new Date(s.endsAt)) })}</Text>
     </View>
   );
 }

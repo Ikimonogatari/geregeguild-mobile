@@ -2,6 +2,7 @@ import { MotiView } from 'moti';
 import { Text, View } from 'react-native';
 import { BadgeMedal } from '../../components/BadgeMedal';
 import { BadgeDto } from '../../api/badges';
+import { t } from '../../i18n';
 
 export function BadgeUnlockCard({ badge, delay = 0 }: { badge: BadgeDto; delay?: number }) {
   return (
@@ -13,7 +14,7 @@ export function BadgeUnlockCard({ badge, delay = 0 }: { badge: BadgeDto; delay?:
     >
       <BadgeMedal tier={badge.tier} label="" />
       <View className="flex-1">
-        <Text className="text-gold font-heading text-lg">Badge unlocked</Text>
+        <Text className="text-gold font-heading text-lg">{t('celebration.badgeUnlocked')}</Text>
         <Text className="text-cream font-heading">{badge.name}</Text>
         {!!badge.description && (
           <Text className="text-muted font-sans text-xs">{badge.description}</Text>

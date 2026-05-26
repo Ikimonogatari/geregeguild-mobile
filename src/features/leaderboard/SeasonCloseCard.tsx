@@ -6,6 +6,7 @@ import { MotiView } from 'moti';
 import { seasonApi } from '../../api/season';
 import { Button } from '../../components/Button';
 import { storage } from '../../lib/storage';
+import { t } from '../../i18n';
 
 export function SeasonCloseCard() {
   const qc = useQueryClient();
@@ -46,11 +47,11 @@ export function SeasonCloseCard() {
           transition={{ duration: 700 }}
           className="bg-charcoal border-2 border-gold rounded-3xl p-6 items-center gap-4 max-w-sm"
         >
-          <Text className="text-gold font-heading text-3xl">Season {r.seasonId}</Text>
+          <Text className="text-gold font-heading text-3xl">{t('board.seasonCloseTitle', { n: r.seasonId })}</Text>
           <Text className="text-cream font-heading text-5xl">#{r.position}</Text>
-          <Text className="text-muted font-sans text-center">You earned {r.xp} karma this season.</Text>
-          <Text className="text-gold font-sans text-sm">+ SeasonWinner badge</Text>
-          <Button label="Onward" onPress={() => ack.mutate(r.seasonId)} />
+          <Text className="text-muted font-sans text-center">{t('board.seasonCloseKarma', { xp: r.xp })}</Text>
+          <Text className="text-gold font-sans text-sm">{t('board.seasonCloseBadge')}</Text>
+          <Button label={t('board.seasonCloseContinue')} onPress={() => ack.mutate(r.seasonId)} />
         </MotiView>
       </View>
     </Modal>

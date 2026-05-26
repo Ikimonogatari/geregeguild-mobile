@@ -12,6 +12,7 @@ import { BadgeUnlockCard } from '../features/badges/BadgeUnlockCard';
 import { useShare } from '../features/share/useShare';
 import { ShareCard } from './ShareCard';
 import { profileApi } from '../api/profile';
+import { t } from '../i18n';
 
 export function Celebration() {
   const c = useUIStore(s => s.celebration);
@@ -58,8 +59,8 @@ export function Celebration() {
         <View className="bg-charcoal rounded-2xl p-4 max-w-sm">
           <Text className="text-cream font-sans text-base">{c.lore}</Text>
         </View>
-        <Button label="Share" onPress={onShare} variant="secondary" />
-        <Button label="Continue" onPress={close} />
+        <Button label={t('celebration.share')} onPress={onShare} variant="secondary" />
+        <Button label={t('celebration.continue')} onPress={close} />
         <View style={{ position: 'absolute', left: -10000, top: -10000 }} pointerEvents="none">
           {c && me && <ShareCard ref={share.ref} username={me.username} rank={me.rank} result={c} />}
         </View>

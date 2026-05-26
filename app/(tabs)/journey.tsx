@@ -10,14 +10,15 @@ import { EmptyState } from '../../src/components/EmptyState';
 import { ErrorBanner } from '../../src/components/ErrorBanner';
 import { BadgeGallery } from '../../src/features/badges/BadgeGallery';
 import { Profile } from '../../src/api/types';
+import { t } from '../../src/i18n';
 
 function LoreList({ profile }: { profile: Profile }) {
   const router = useRouter();
   if (profile.lore.length === 0) {
     return (
       <EmptyState
-        title="Your caravan begins with the first step."
-        cta="Open the map"
+        title={t('journey.empty.title')}
+        cta={t('journey.empty.cta')}
         onPress={() => router.replace('/(tabs)/map' as any)}
       />
     );
@@ -58,13 +59,13 @@ export default function Journey() {
             onPress={() => { Haptics.selectionAsync()?.catch(() => {}); setTab('lore'); }}
             accessibilityLabel="Lore tab"
           >
-            <Text className={`font-heading text-base ${tab === 'lore' ? 'text-gold' : 'text-muted'}`}>Lore</Text>
+            <Text className={`font-heading text-base ${tab === 'lore' ? 'text-gold' : 'text-muted'}`}>{t('journey.tab.lore')}</Text>
           </Pressable>
           <Pressable
             onPress={() => { Haptics.selectionAsync()?.catch(() => {}); setTab('badges'); }}
             accessibilityLabel="Badges tab"
           >
-            <Text className={`font-heading text-base ${tab === 'badges' ? 'text-gold' : 'text-muted'}`}>Badges</Text>
+            <Text className={`font-heading text-base ${tab === 'badges' ? 'text-gold' : 'text-muted'}`}>{t('journey.tab.badges')}</Text>
           </Pressable>
         </View>
       </View>
