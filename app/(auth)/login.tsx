@@ -4,10 +4,11 @@ import { useRouter } from 'expo-router';
 import { MotiView } from 'moti';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ArrowRight, Mail, Lock } from 'lucide-react-native';
+import { ArrowRight, User, Lock } from 'lucide-react-native';
 import { Button } from '../../src/components/Button';
 import { useAuth } from '../../src/hooks/useAuth';
 import { t } from '../../src/i18n';
+import { API_BASE_URL } from '../../src/api/client';
 
 const { height: SCREEN_H } = Dimensions.get('window');
 
@@ -24,10 +25,10 @@ export default function Login() {
     setErr(null);
     setLoading(true);
     try {
-      await login(u, p);
+      await login(u.trim(), p);
       router.replace('/(tabs)/map' as any);
     } catch (e: any) {
-      setErr(e?.response?.data?.message ?? t('auth.login.failed'));
+      setErr(e?.response?.data?.message ?? e?.message ?? t('auth.login.failed'));
     } finally {
       setLoading(false);
     }
@@ -89,11 +90,11 @@ export default function Login() {
             <View className="gap-3 mt-3">
               {/* username */}
               <View className="flex-row items-center bg-ink rounded-2xl border border-gold/15 px-4 h-14">
-                <Mail color="#8B8B8B" size={18} strokeWidth={2} />
+                <User color="#8B8B8B" size={18} strokeWidth={2} />
                 <TextInput
                   value={u}
                   onChangeText={setU}
-                  placeholder={t('auth.login.username')}
+                  placeholder="Username"
                   placeholderTextColor="#5C5C5C"
                   autoCapitalize="none"
                   autoCorrect={false}
@@ -108,7 +109,7 @@ export default function Login() {
                 <TextInput
                   value={p}
                   onChangeText={setP}
-                  placeholder={t('auth.login.password')}
+                  placeholder="Password"
                   placeholderTextColor="#5C5C5C"
                   secureTextEntry
                   className="flex-1 ml-3 text-cream font-sans"
@@ -157,6 +158,13 @@ export default function Login() {
             </Pressable>
           </MotiView>
 
+          {__DEV__ && (
+            <View className="items-center mt-4 mb-2">
+              <Text className="text-muted font-sans text-[10px]">
+                API · {API_BASE_URL}
+              </Text>
+            </View>
+          )}
           <View style={{ height: 32 }} />
         </ScrollView>
       </KeyboardAvoidingView>

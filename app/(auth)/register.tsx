@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { MotiView } from 'moti';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ArrowRight, Mail, Lock } from 'lucide-react-native';
+import { ArrowRight, User, Lock, ShieldCheck } from 'lucide-react-native';
 import { Button } from '../../src/components/Button';
 import { useAuth } from '../../src/hooks/useAuth';
 import { t } from '../../src/i18n';
@@ -16,25 +16,29 @@ export default function Register() {
   const { register } = useAuth();
   const [u, setU] = useState('');
   const [p, setP] = useState('');
+  const [p2, setP2] = useState('');
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const submit = async () => {
-    if (!u || !p) { setErr('Pick a username and password'); return; }
+    if (!u.trim()) { setErr('Pick a username'); return; }
+    if (u.trim().length < 3) { setErr('Username must be at least 3 characters'); return; }
+    if (!p) { setErr('Pick a password'); return; }
     if (p.length < 4) { setErr('Password must be at least 4 characters'); return; }
+    if (p !== p2) { setErr('Passwords do not match'); return; }
     setErr(null);
     setLoading(true);
     try {
-      await register(u, p);
+      await register(u.trim(), p);
       router.replace('/(tabs)/map' as any);
     } catch (e: any) {
-      setErr(e?.response?.data?.message ?? t('auth.register.failed'));
+      setErr(e?.response?.data?.message ?? e?.message ?? t('auth.register.failed'));
     } finally {
       setLoading(false);
     }
   };
 
-  const heroHeight = Math.max(320, Math.round(SCREEN_H * 0.45));
+  const heroHeight = Math.max(300, Math.round(SCREEN_H * 0.4));
 
   return (
     <View className="flex-1 bg-ink">
@@ -76,7 +80,7 @@ export default function Register() {
             from={{ opacity: 0, translateY: 16 }}
             animate={{ opacity: 1, translateY: 0 }}
             transition={{ type: 'timing', duration: 600, delay: 150 }}
-            style={{ marginTop: -32, marginHorizontal: 20, padding: 24, gap: 16 }}
+            style={{ marginTop: -32, marginHorizontal: 20, padding: 24, gap: 14 }}
             className="bg-charcoal rounded-3xl border border-gold/20"
           >
             <View className="gap-1">
@@ -86,11 +90,11 @@ export default function Register() {
 
             <View className="gap-3 mt-3">
               <View className="flex-row items-center bg-ink rounded-2xl border border-gold/15 px-4 h-14">
-                <Mail color="#8B8B8B" size={18} strokeWidth={2} />
+                <User color="#8B8B8B" size={18} strokeWidth={2} />
                 <TextInput
                   value={u}
                   onChangeText={setU}
-                  placeholder={t('auth.login.username')}
+                  placeholder="Username"
                   placeholderTextColor="#5C5C5C"
                   autoCapitalize="none"
                   autoCorrect={false}
@@ -104,7 +108,20 @@ export default function Register() {
                 <TextInput
                   value={p}
                   onChangeText={setP}
-                  placeholder={t('auth.login.password')}
+                  placeholder="Password"
+                  placeholderTextColor="#5C5C5C"
+                  secureTextEntry
+                  className="flex-1 ml-3 text-cream font-sans"
+                  style={{ height: '100%' }}
+                />
+              </View>
+
+              <View className="flex-row items-center bg-ink rounded-2xl border border-gold/15 px-4 h-14">
+                <ShieldCheck color="#8B8B8B" size={18} strokeWidth={2} />
+                <TextInput
+                  value={p2}
+                  onChangeText={setP2}
+                  placeholder="Confirm password"
                   placeholderTextColor="#5C5C5C"
                   secureTextEntry
                   className="flex-1 ml-3 text-cream font-sans"

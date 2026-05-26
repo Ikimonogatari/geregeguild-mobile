@@ -4,3 +4,5 @@ allowBuilds:
   unrs-resolver: true
 patchedDependencies:
   react-native-css-interop@0.2.4: patches/react-native-css-interop@0.2.4.patch
+minimumReleaseAgeExclude:
+  - expo-constants@56.0.16
