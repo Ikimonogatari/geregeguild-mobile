@@ -43,7 +43,12 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest"
   },
-  "private": true
+  "private": true,
+  "jest": {
+    "preset": "jest-expo",
+    "testEnvironment": "<rootDir>/node_modules/.pnpm/jest-environment-node@30.4.1/node_modules/jest-environment-node"
+  }
 }
