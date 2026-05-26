@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { FlashList } from '@shopify/flash-list';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import { LeaderboardTabs } from '../../src/features/leaderboard/LeaderboardTabs';
 import { BoardRow } from '../../src/features/leaderboard/BoardRow';
 import { SeasonBanner } from '../../src/features/leaderboard/SeasonBanner';
 import { leaderboardApi } from '../../src/api/leaderboard';
 import { EmptyState } from '../../src/components/EmptyState';
+import { ErrorBanner } from '../../src/components/ErrorBanner';
 
 type Scope = 'global' | 'friends' | 'guild' | 'province';
 type BoardWindow = 'season' | 'alltime';
@@ -15,10 +16,21 @@ export default function Leaderboard() {
   const [scope, setScope] = useState<Scope>('global');
   const [win, setWin] = useState<BoardWindow>('season');
 
-  const { data: rows = [], isLoading, refetch, isRefetching } = useQuery({
+  const { data: rows = [], isLoading, isError, refetch, isRefetching } = useQuery({
     queryKey: ['board', scope, win],
     queryFn: () => leaderboardApi.get(scope, win),
   });
+
+  if (isError) return (
+    <View className="flex-1 bg-ink">
+      <SeasonBanner />
+      <LeaderboardTabs
+        scope={scope} window={win}
+        onChange={(s, w) => { setScope(s); setWin(w as BoardWindow); }}
+      />
+      <ErrorBanner message="Could not load the board." onRetry={() => refetch()} />
+    </View>
+  );
 
   return (
     <View className="flex-1 bg-ink">

@@ -66,6 +66,7 @@ export default function About() {
 
         <Pressable
           onPress={() => Linking.openURL('https://www.facebook.com/bazarvaana')}
+          accessibilityLabel="Connect with us on Facebook"
           className="bg-charcoal"
           style={{ padding: 16, alignItems: 'center' }}
         >

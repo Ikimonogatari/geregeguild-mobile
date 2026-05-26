@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { FlashList } from '@shopify/flash-list';
 import { Text, View, Pressable, TextInput } from 'react-native';
+import * as Haptics from 'expo-haptics';
 import { Button } from '../../components/Button';
+import { ErrorBanner } from '../../components/ErrorBanner';
 import { guildsApi } from '../../api/guilds';
 
 export function GuildBrowse() {
   const qc = useQueryClient();
-  const { data: guilds = [] } = useQuery({ queryKey: ['guilds'], queryFn: guildsApi.list });
+  const { data: guilds = [], isError, refetch } = useQuery({ queryKey: ['guilds'], queryFn: guildsApi.list });
   const [name, setName] = useState('');
   const [tag, setTag] = useState('');
   const [err, setErr] = useState<string | null>(null);
@@ -48,12 +50,14 @@ export function GuildBrowse() {
       {err && <Text className="text-danger font-sans text-sm">{err}</Text>}
 
       <Text className="text-cream font-heading text-xl mt-2">Or join one</Text>
+      {isError && <ErrorBanner message="Could not load caravans." onRetry={() => refetch()} />}
       <View style={{ flex: 1, minHeight: 200 }}>
         <FlashList
           data={guilds}
           renderItem={({ item }) => (
             <Pressable
-              onPress={() => join.mutate(item.id)}
+              onPress={() => { Haptics.selectionAsync()?.catch(() => {}); join.mutate(item.id); }}
+              accessibilityLabel={`Join ${item.name}`}
               className="bg-charcoal rounded-2xl p-4 my-2 flex-row justify-between items-center"
             >
               <View>

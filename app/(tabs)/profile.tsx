@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { ScrollView, View, Text, Pressable } from 'react-native';
+import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import { profileApi } from '../../src/api/profile';
 import { ProfileHeader } from '../../src/features/profile/ProfileHeader';
@@ -31,7 +32,8 @@ export default function Profile() {
         {aboutLinks.map((item) => (
           <Pressable
             key={item.label}
-            onPress={() => router.push(item.href as any)}
+            onPress={() => { Haptics.selectionAsync()?.catch(() => {}); router.push(item.href as any); }}
+            accessibilityLabel={item.label}
             className="bg-charcoal rounded-2xl p-4 flex-row justify-between items-center"
           >
             <Text className="text-cream font-heading">{item.label}</Text>

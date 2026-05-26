@@ -3,9 +3,15 @@ import { View } from 'react-native';
 import { profileApi } from '../../src/api/profile';
 import { GuildBrowse } from '../../src/features/guild/GuildBrowse';
 import { GuildDashboard } from '../../src/features/guild/GuildDashboard';
+import { ErrorBanner } from '../../src/components/ErrorBanner';
 
 export default function GuildTab() {
-  const { data: p, isLoading } = useQuery({ queryKey: ['profile'], queryFn: profileApi.me });
-  if (isLoading || !p) return <View className="flex-1 bg-ink" />;
-  return p.guildId ? <GuildDashboard guildId={p.guildId} /> : <GuildBrowse />;
+  const { data: p, isLoading, isError, refetch } = useQuery({ queryKey: ['profile'], queryFn: profileApi.me });
+  if (isLoading || (!p && !isError)) return <View className="flex-1 bg-ink" />;
+  if (isError) return (
+    <View className="flex-1 bg-ink">
+      <ErrorBanner message="Could not load your guild." onRetry={() => refetch()} />
+    </View>
+  );
+  return p!.guildId ? <GuildDashboard guildId={p!.guildId} /> : <GuildBrowse />;
 }
