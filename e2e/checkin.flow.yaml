@@ -1,0 +1,61 @@
+# Maestro flow: launch app, log in, grant location, open the first POI, claim the gerege, see the celebration.
+# Run with: maestro test e2e/checkin.flow.yaml
+# Pre-req: install Maestro (https://maestro.mobile.dev). The app must be installed on the simulator
+# with EXPO_PUBLIC_API_URL pointing at a backend that has at least one POI seeded
+# at (47.2, 102.8).
+
+appId: com.geregeguild.app
+name: Check-in smoke flow
+---
+- launchApp
+- runFlow:
+    when:
+      visible: "Гэрэгэ Гилд"  # mn fallback "Gerege Guild" if locale is en
+    commands:
+      - tapOn:
+          text: "Хэрэглэгчийн нэр"
+          retryTapIfNoChange: true
+      - inputText: "caravan"
+      - tapOn:
+          text: "Нууц үг"
+      - inputText: "pw"
+      - tapOn:
+          text: "Талд гарах"
+
+- runFlow:
+    when:
+      visible: "Allow Once"
+    commands:
+      - tapOn: "Allow Once"
+
+- runFlow:
+    when:
+      visible: "Allow While Using App"
+    commands:
+      - tapOn: "Allow While Using App"
+
+- setLocation:
+    latitude: 47.2
+    longitude: 102.8
+
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- tapOn:
+    point: "50%,50%"  # tap the map roughly at the center — assumes the seeded POI is rendered there
+    retryTapIfNoChange: true
+
+- assertVisible:
+    text: "Гэрэгээ авах"
+
+- tapOn:
+    text: "Гэрэгээ авах"
+
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- assertVisible:
+    text: "Үргэлжлүүлэх"
+
+- tapOn:
+    text: "Үргэлжлүүлэх"
