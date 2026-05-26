@@ -16,7 +16,6 @@
       "expo-router",
       "expo-font",
       ["expo-location", { "locationAlwaysAndWhenInUsePermission": "Gerege needs your location to verify check-ins at POIs." }],
-      ["expo-splash-screen", { "image": "./assets/images/logo.png", "resizeMode": "contain", "backgroundColor": "#0A0A0A" }],
       ["react-native-fbsdk-next", { "appID": "REPLACE_ME", "clientToken": "REPLACE_ME", "displayName": "Gerege Guild", "scheme": "fbREPLACE_ME" }]
     ],
     "ios": {
