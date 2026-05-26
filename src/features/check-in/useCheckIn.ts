@@ -37,6 +37,7 @@ export function useCheckIn(poiId: string, coord: Coord | null) {
       push(result);
       qc.invalidateQueries({ queryKey: ['profile'] });
       qc.invalidateQueries({ queryKey: ['pois'] });
+      qc.invalidateQueries({ queryKey: ['poi', poiId] }); // refresh stats + experiences for this POI
     },
   });
 }
