@@ -15,8 +15,30 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      ["expo-location", { "locationAlwaysAndWhenInUsePermission": "Gerege needs your location to verify check-ins at POIs." }],
-      ["react-native-fbsdk-next", { "appID": "REPLACE_ME", "clientToken": "REPLACE_ME", "displayName": "Gerege Guild", "scheme": "fbREPLACE_ME" }]
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Gerege needs your location to verify check-ins at POIs."
+        }
+      ],
+      [
+        "react-native-fbsdk-next",
+        {
+          "appID": "REPLACE_ME",
+          "clientToken": "REPLACE_ME",
+          "displayName": "Gerege Guild",
+          "scheme": "fbREPLACE_ME"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/logo.png",
+          "imageWidth": 260,
+          "resizeMode": "contain",
+          "backgroundColor": "#0A0A0A"
+        }
+      ]
     ],
     "ios": {
       "supportsTablet": false,
@@ -28,7 +50,9 @@
     },
     "android": {
       "package": "com.geregeguild.app",
-      "permissions": ["ACCESS_FINE_LOCATION"],
+      "permissions": [
+        "ACCESS_FINE_LOCATION"
+      ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/logo.png",
         "backgroundColor": "#0A0A0A"
