@@ -30,10 +30,9 @@ export default function Login() {
 
   return (
     <View className="flex-1 bg-ink">
-      {/* Hero image with dark overlay */}
       <ImageBackground
         source={require('../../assets/images/1.jpg')}
-        style={{ width: '100%', height: 320 }}
+        style={{ width: '100%', height: 300 }}
         accessibilityIgnoresInvertColors
       >
         <View className="flex-1 bg-ink/70 items-center justify-end pb-6">
@@ -44,7 +43,6 @@ export default function Login() {
             accessibilityIgnoresInvertColors
           />
         </View>
-        {/* gold seam at bottom of hero */}
         <View className="h-px bg-gold/40" />
       </ImageBackground>
 
@@ -56,13 +54,6 @@ export default function Login() {
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ flexGrow: 1, padding: 24, gap: 16 }}
         >
-          <View className="gap-1 items-center">
-            <Text className="text-cream font-heading text-2xl">Welcome back, rider</Text>
-            <Text className="text-muted font-sans text-xs tracking-widest uppercase">
-              The steppe remembers you
-            </Text>
-          </View>
-
           <View className="gap-3 mt-4">
             <TextInput
               value={u}
@@ -99,7 +90,7 @@ export default function Login() {
 
           <View className="flex-row items-center gap-3 mt-6">
             <View className="flex-1 h-px bg-gold/20" />
-            <Text className="text-muted font-sans text-xs tracking-widest uppercase">new rider?</Text>
+            <Text className="text-muted font-sans text-xs">{t('auth.login.dividerNew')}</Text>
             <View className="flex-1 h-px bg-gold/20" />
           </View>
 

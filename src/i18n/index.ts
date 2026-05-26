@@ -1,7 +1,6 @@
-import { mn } from './mn';
 import { en } from './en';
 
-const dict: Record<string, string> = mn; // TODO: wire to expo-localization once installed
+const dict: Record<string, string> = en;
 export type StringKey = keyof typeof en;
 
 export function t(key: string, vars?: Record<string, string | number>): string {

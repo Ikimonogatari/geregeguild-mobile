@@ -84,7 +84,7 @@ export function Celebration() {
           >
             <Sparkles color="#C5A059" size={14} strokeWidth={2.4} />
             <Text className="text-gold font-sans text-xs tracking-widest uppercase">
-              {c.isFirstVisit ? 'Gerege claimed' : 'Revisited'}
+              {c.isFirstVisit ? t('celebration.firstVisit') : t('celebration.revisit')}
             </Text>
           </MotiView>
 

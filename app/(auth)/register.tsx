@@ -33,7 +33,7 @@ export default function Register() {
     <View className="flex-1 bg-ink">
       <ImageBackground
         source={require('../../assets/images/3.jpg')}
-        style={{ width: '100%', height: 280 }}
+        style={{ width: '100%', height: 260 }}
         accessibilityIgnoresInvertColors
       >
         <View className="flex-1 bg-ink/75 items-center justify-end pb-5">
@@ -55,14 +55,11 @@ export default function Register() {
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ flexGrow: 1, padding: 24, gap: 16 }}
         >
-          <View className="gap-1 items-center">
+          <View className="items-center mt-2">
             <Text className="text-cream font-heading text-2xl">{t('auth.register.title')}</Text>
-            <Text className="text-muted font-sans text-xs tracking-widest uppercase">
-              Forge your gerege and ride
-            </Text>
           </View>
 
-          <View className="gap-3 mt-4">
+          <View className="gap-3 mt-2">
             <TextInput
               value={u}
               onChangeText={setU}
@@ -98,7 +95,7 @@ export default function Register() {
 
           <View className="flex-row items-center gap-3 mt-6">
             <View className="flex-1 h-px bg-gold/20" />
-            <Text className="text-muted font-sans text-xs tracking-widest uppercase">have a gerege?</Text>
+            <Text className="text-muted font-sans text-xs">{t('auth.register.dividerHave')}</Text>
             <View className="flex-1 h-px bg-gold/20" />
           </View>
 
