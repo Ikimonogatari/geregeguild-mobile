@@ -1,25 +1,18 @@
 {
   "expo": {
-    "name": "geregeguild-mobile",
-    "slug": "geregeguild-mobile",
-    "version": "1.0.0",
+    "name": "Gerege Guild",
+    "slug": "geregeguild",
+    "scheme": "gerege",
+    "version": "0.1.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "userInterfaceStyle": "automatic",
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      ["expo-location", { "locationAlwaysAndWhenInUsePermission": "Gerege needs your location to verify check-ins at POIs." }],
+      ["react-native-fbsdk-next", { "appID": "REPLACE_ME", "clientToken": "REPLACE_ME", "displayName": "Gerege Guild", "scheme": "fbREPLACE_ME" }]
+    ],
+    "ios": { "supportsTablet": false, "bundleIdentifier": "com.geregeguild.app", "infoPlist": { "NSLocationWhenInUseUsageDescription": "Gerege needs your location to verify check-ins." } },
+    "android": { "package": "com.geregeguild.app", "permissions": ["ACCESS_FINE_LOCATION"] }
   }
 }
