@@ -2,7 +2,7 @@ import { Text, View } from 'react-native';
 import { Button } from '../../components/Button';
 import { useLocation } from '../../hooks/useLocation';
 import { haversineMeters } from '../../lib/distance';
-import { useCheckIn } from './useCheckIn';
+import { useCheckIn, CheckInQueuedError } from './useCheckIn';
 import { POI } from '../../api/types';
 
 export function CheckInButton({ poi, unlocked }: { poi: POI; unlocked: boolean }) {
@@ -24,7 +24,9 @@ export function CheckInButton({ poi, unlocked }: { poi: POI; unlocked: boolean }
 
   const baseKarma = poi.baseKarma || 50;
   const label = unlocked ? `Revisit · +${Math.round(baseKarma * 0.10)} karma` : 'Claim the gerege';
-  const errMsg = (m.error as any)?.response?.data?.message;
+  const errMsg = m.error instanceof CheckInQueuedError
+    ? 'Saved — will sync when you reconnect.'
+    : (m.error as any)?.response?.data?.message;
 
   return (
     <View>
