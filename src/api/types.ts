@@ -25,3 +25,41 @@ export interface POI {
   baseKarma: number; radiusMeters: number; latitude: number; longitude: number;
   imageUrl: string; region?: string; rarity?: string; hidden?: boolean;
 }
+
+export interface Guild {
+  id: string;
+  name: string;
+  tag: string;
+  motto?: string | null;
+  visibility: string;
+  bannerKey?: string | null;
+  ownerId: string;
+  totalKarma: number;
+  createdAt?: string;
+}
+
+export interface GuildMember {
+  id: string;
+  username: string;
+  xp: number;
+  rank: string;
+  guildRole: 'owner' | 'officer' | 'member' | null;
+}
+
+export interface GuildDetail extends Guild {
+  members: GuildMember[];
+}
+
+export interface Friend {
+  id: string;
+  username: string;
+  xp: number;
+  rank: string;
+  avatarUrl?: string | null;
+}
+
+export interface InviteLink {
+  token: string;
+  deepLink: string;
+  url: string;
+}
