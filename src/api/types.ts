@@ -1,4 +1,7 @@
-export interface AuthResult { accessToken: string; user: { id: string; username: string } }
+export interface AuthResult {
+  access_token: string;
+  user: { id: string; username: string; points?: number; rank?: string };
+}
 
 export interface Profile {
   username: string; avatarUrl?: string | null; bio?: string | null;
