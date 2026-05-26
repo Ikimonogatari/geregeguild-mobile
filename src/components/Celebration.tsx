@@ -9,6 +9,9 @@ import { RankUp } from '../features/karma/RankUp';
 import { Button } from './Button';
 import { badgesApi } from '../api/badges';
 import { BadgeUnlockCard } from '../features/badges/BadgeUnlockCard';
+import { useShare } from '../features/share/useShare';
+import { ShareCard } from './ShareCard';
+import { profileApi } from '../api/profile';
 
 export function Celebration() {
   const c = useUIStore(s => s.celebration);
@@ -26,6 +29,16 @@ export function Celebration() {
   const awardedBadges = (c?.awardedBadgeCodes ?? [])
     .map(code => allBadges.find(b => b.code === code))
     .filter((b): b is NonNullable<typeof b> => !!b);
+
+  const { data: me } = useQuery({ queryKey: ['profile'], queryFn: profileApi.me, enabled: !!c });
+  const share = useShare();
+  const onShare = async () => {
+    if (!c || !me) return;
+    await share.trigger(
+      `+${c.pointsEarned} karma at ${c.poi.name}`,
+      `https://geregeguild.app/share/poi/${c.poi.id}`,
+    );
+  };
 
   if (!c) return null;
 
@@ -45,7 +58,11 @@ export function Celebration() {
         <View className="bg-charcoal rounded-2xl p-4 max-w-sm">
           <Text className="text-cream font-sans text-base">{c.lore}</Text>
         </View>
+        <Button label="Share" onPress={onShare} variant="secondary" />
         <Button label="Continue" onPress={close} />
+        <View style={{ position: 'absolute', left: -10000, top: -10000 }} pointerEvents="none">
+          {c && me && <ShareCard ref={share.ref} username={me.username} rank={me.rank} result={c} />}
+        </View>
       </Pressable>
     </Modal>
   );
